@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#131722" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Pomodoro" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Pomodoro Timer</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app" aria-live="polite">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Focus timer</p>
+          <h1>Pomodoro</h1>
+        </div>
+        <button class="icon-button" id="soundToggle" type="button" aria-label="소리 켜기">
+          <span id="soundIcon">Sound</span>
+        </button>
+      </header>
+
+      <section class="timer-panel">
+        <div class="mode-tabs" role="tablist" aria-label="타이머 모드">
+          <button class="mode-tab active" type="button" data-mode="focus">집중</button>
+          <button class="mode-tab" type="button" data-mode="short">짧은 휴식</button>
+          <button class="mode-tab" type="button" data-mode="long">긴 휴식</button>
+        </div>
+
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 220 220" role="img" aria-label="남은 시간 진행률">
+            <circle class="ring-track" cx="110" cy="110" r="96"></circle>
+            <circle class="ring-progress" id="ringProgress" cx="110" cy="110" r="96"></circle>
+          </svg>
+          <div class="timer-readout">
+            <p id="modeLabel">집중</p>
+            <strong id="timeText">25:00</strong>
+          </div>
+        </div>
+
+        <div class="duration-control" aria-label="현재 모드 시간 조절">
+          <button type="button" id="minusBtn" aria-label="1분 줄이기">−</button>
+          <div>
+            <span id="durationText">25분</span>
+            <small>현재 모드 시간</small>
+          </div>
+          <button type="button" id="plusBtn" aria-label="1분 늘리기">+</button>
+        </div>
+
+        <div class="primary-actions">
+          <button class="start" id="startBtn" type="button">시작</button>
+          <button class="secondary" id="resetBtn" type="button">리셋</button>
+          <button class="secondary" id="skipBtn" type="button">넘기기</button>
+        </div>
+      </section>
+
+      <section class="stats-panel">
+        <div>
+          <span>오늘 집중</span>
+          <strong id="todayMinutes">0분</strong>
+        </div>
+        <div>
+          <span>사이클</span>
+          <strong id="cycleText">0 / 4</strong>
+        </div>
+      </section>
+
+      <section class="settings-panel">
+        <label class="toggle-row">
+          <span>
+            <strong>마지막 10초 띡띡</strong>
+            <small>휴대폰은 무음 모드면 소리가 제한될 수 있어요</small>
+          </span>
+          <input id="tickToggle" type="checkbox" checked />
+        </label>
+        <label class="toggle-row">
+          <span>
+            <strong>진동</strong>
+            <small>지원되는 Android 브라우저에서만 동작</small>
+          </span>
+          <input id="vibrateToggle" type="checkbox" checked />
+        </label>
+      </section>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
